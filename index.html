@@ -321,9 +321,11 @@
   }
   .mode-btn.wide { grid-column: 1 / -1; flex-direction: row; min-height: 38px; }
   .mode-btn[aria-pressed="true"] {
-    box-shadow: 0 0 0 2px var(--mode-color) inset;
+    /* 選択中は、濃い外枠+モード色の内枠の二重枠と太字で、色が薄いモードでも見分けやすくする */
+    border-color: var(--ink);
+    box-shadow: 0 0 0 3px var(--mode-color) inset;
     background: var(--paper-sunken);
-    font-weight: 700;
+    font-weight: 800;
   }
   .mode-swatch { width: 14px; height: 14px; border-radius: 3px; background: var(--mode-color); }
 
