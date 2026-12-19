@@ -1437,13 +1437,8 @@
         var nextForStorage = hasContent(next) ? next : null;
         if (nextForStorage) { state.days[k] = nextForStorage; } else { delete state.days[k]; }
         clearTimeout(toastTimer);
-        if (mode.isStamp && mode.field === "loadingMark") {
-          // 拠点の印は、付け外しのたびの「元に戻す」表示を出さない(2026-12-19、ボス指示)
-          ui.lastEdit = null;
-        } else {
-          ui.lastEdit = { date: k, prevEntry: prev, label: editLabel(k, prev, nextForStorage, mode) };
-          toastTimer = setTimeout(function () { ui.lastEdit = null; render(); }, 4000);
-        }
+        // 印・出勤や休みの切り替えは、付け外しのたびの「元に戻す」表示を出さない(2026-12-19、ボス指示。拠点→すべてへ拡大)
+        ui.lastEdit = null;
         render();
         break;
       }
@@ -1572,11 +1567,16 @@
         if (mStore) { state.days[mk] = mStore; } else { delete state.days[mk]; }
         var mParts = mk.split("-").map(Number);
         clearTimeout(toastTimer);
-        ui.lastEdit = {
-          date: mk, prevEntry: mPrev,
-          label: mParts[1] + "/" + mParts[2] + (text ? "のメモを保存しました" : "のメモを消しました")
-        };
-        toastTimer = setTimeout(function () { ui.lastEdit = null; render(); }, 4000);
+        if (text) {
+          // メモの保存では「元に戻す」表示を出さない(2026-12-19、ボス指示)。消したときだけ表示を残す
+          ui.lastEdit = null;
+        } else {
+          ui.lastEdit = {
+            date: mk, prevEntry: mPrev,
+            label: mParts[1] + "/" + mParts[2] + "のメモを消しました"
+          };
+          toastTimer = setTimeout(function () { ui.lastEdit = null; render(); }, 4000);
+        }
         ui.memoDate = null;
         render();
         break;
