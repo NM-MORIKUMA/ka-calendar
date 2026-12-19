@@ -221,7 +221,7 @@
   /* 1px gaps, not 2 -- the tightest case (a circled holiday date plus two marks) needs
      every pixel of the 34px inner width to avoid clipping. */
   .day-head { display: flex; align-items: center; gap: 1px; min-height: 14px; }
-  .day-cell .day-num { font-size: 12px; font-weight: 600; flex-shrink: 0; }
+  .day-cell .day-num { font-size: 12px; font-weight: 800; color: #1E191B; flex-shrink: 0; }
   .day-cell .day-num.holiday {
     display: inline-flex;
     align-items: center;
@@ -230,8 +230,8 @@
     height: 15px;
     padding: 0;
     border-radius: 50%;
-    border: 1px solid var(--stamp-strong);
-    color: var(--stamp-strong);
+    border: 1px solid #E5192B;
+    color: #E5192B;
   }
   .day-cell .day-num .mo { font-size: 9px; font-weight: 400; color: var(--ink-soft); }
   .day-cell .day-num.holiday .mo { color: inherit; }
