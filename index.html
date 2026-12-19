@@ -1437,8 +1437,13 @@
         var nextForStorage = hasContent(next) ? next : null;
         if (nextForStorage) { state.days[k] = nextForStorage; } else { delete state.days[k]; }
         clearTimeout(toastTimer);
-        ui.lastEdit = { date: k, prevEntry: prev, label: editLabel(k, prev, nextForStorage, mode) };
-        toastTimer = setTimeout(function () { ui.lastEdit = null; render(); }, 4000);
+        if (mode.isStamp && mode.field === "loadingMark") {
+          // 拠点の印は、付け外しのたびの「元に戻す」表示を出さない(2026-12-19、ボス指示)
+          ui.lastEdit = null;
+        } else {
+          ui.lastEdit = { date: k, prevEntry: prev, label: editLabel(k, prev, nextForStorage, mode) };
+          toastTimer = setTimeout(function () { ui.lastEdit = null; render(); }, 4000);
+        }
         render();
         break;
       }
