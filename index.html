@@ -129,7 +129,7 @@
   /* ---------- Dashboard ---------- */
   .dashboard {
     display: grid;
-    grid-template-columns: 2fr 1fr;
+    grid-template-columns: 1fr;
     gap: 8px;
     padding: 10px 12px;
   }
@@ -233,7 +233,7 @@
     border: 1px solid #E5192B;
     color: #E5192B;
   }
-  .day-cell .day-num .mo { font-size: 9px; font-weight: 400; color: var(--ink-soft); }
+  .day-cell .day-num .mo { font-size: inherit; font-weight: 400; color: var(--ink-soft); }
   .day-cell .day-num.holiday .mo { color: inherit; }
   /* Landscape (tablet): the square cells are too tall to fit the whole month on one screen,
      so cell height follows the screen height instead (header + dashboard + toolbar ~360px incl. gaps, sized for a 6-row month). */
@@ -1080,7 +1080,7 @@
         ? '<div class="judge judge-ng">あと' + (-diff) + "日足りません</div>"
         : diff > 0
         ? '<div class="judge judge-over">所定より' + diff + "日多いです</div>"
-        : '<div class="judge judge-ok">出勤' + worked + "+有給" + leaveN + "=" + quota + "日 ぴったり</div>";
+        : '<div class="judge judge-ok">出勤' + worked + "+有給" + leaveN + "=" + quota + "日 OK</div>";
     }
     return (
       '<div class="dashboard">' +
@@ -1094,8 +1094,6 @@
       '<div class="remain-chip" title="表示中の月度の最終日までの有給残(この月度までに取る・取る予定の有給を引いた数)">有休残(月度末) <b class="digits">' + balance + "</b>日</div>" +
       '<div class="remain-chip" title="次の起算日(2/16)の前日までの有給残(それまでに取る予定の有給をすべて引いた数)"><span class="remain-ditto">〃</span>(起算日迄) <b class="digits">' + balanceAll + "</b>日</div>" +
       "</div></div></div>" +
-      '<div class="stat-card"><div class="stat-label">拠点の自動入力</div>' +
-      '<button type="button" class="auto-btn" data-action="auto-mark-open">拠点を自動入力</button>' + "</div>" +
       "</div>"
     );
   }
@@ -1331,6 +1329,11 @@
       '<div class="settings-panel">' +
       '<div class="settings-header"><button class="icon-btn" data-action="close-settings">←</button><h1>設定</h1></div>' +
 
+      '<div class="settings-section"><h2>拠点の自動入力</h2>' +
+      '<button type="button" class="auto-btn" data-action="auto-mark-open">拠点を自動入力</button>' +
+      '<div class="help-text">いま表示している月度が対象です。押すと、設定を閉じて、確認の画面が出ます。</div>' +
+      "</div>" +
+
       '<div class="settings-section"><h2>有給設定</h2>' +
       '<div class="field-row"><label>手動補正値（日）</label>' +
       '<input type="number" class="num-input" inputmode="numeric" id="leave-adj" value="' + state.leaveManualAdjustment + '" data-action="set-leave-adj" /></div>' +
@@ -1442,6 +1445,7 @@
         break;
       }
       case "auto-mark-open": {
+        ui.settingsOpen = false;
         var plan = computeKyoten(ui.viewPeriod);
         ui.autoPlan = plan || { error: "この月度より前に拠点の印がないため、計算できません。前の月度に拠点の印を入れてください。" };
         render();
